@@ -7,7 +7,7 @@ export const interfaces = (
   return {
     polling: [
       {
-        interfaceName: "com.example.poc.CpuTemp",
+        interfaceName: "com.example.poc.AmbientTemp",
         fetchData: (client: AstarteAPIClient, deviceId: string, since: Date) =>
           client.getCpuTemp({ deviceId: deviceId, since: since }),
         onData: setCpuTempData,
@@ -21,7 +21,7 @@ export const interfaces = (
     ],
     websocket: [
       {
-        interfaceName: "com.example.poc.CpuTemp",
+        interfaceName: "com.example.poc.AmbientTemp",
         interfaceMajor: 0,
         onEvent: (event: any) => {
           const newData: DataPoint = {

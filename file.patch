@@ -1,0 +1,39 @@
+diff --git a/cpu-monitoring-example/src/App.tsx b/cpu-monitoring-example/src/App.tsx
+index f96e0b0..171eae0 100644
+--- a/cpu-monitoring-example/src/App.tsx
++++ b/cpu-monitoring-example/src/App.tsx
+@@ -43,7 +43,7 @@ const App = ({
+     return new AstarteAPIClient({ astarteUrl, realm, token });
+   }, [astarteUrl, realm, token]);
+ 
+-  const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
++  const since = new Date(Date.now() - 1* 60 * 60 * 1000);
+ 
+   useEffect(() => {
+     const { polling, websocket } = interfaces(
+diff --git a/cpu-monitoring-example/src/api/AstarteAPIClient.ts b/cpu-monitoring-example/src/api/AstarteAPIClient.ts
+index 76123a4..f0d7171 100644
+--- a/cpu-monitoring-example/src/api/AstarteAPIClient.ts
++++ b/cpu-monitoring-example/src/api/AstarteAPIClient.ts
+@@ -257,7 +257,7 @@ class AstarteAPIClient {
+     limit = REQUEST_SAMPLE_LIMIT,
+   }: DatastreamDataParameters): Promise<DataPoint[]> {
+     const { appEngineUrl, realm, token } = this.config;
+-    const path = `v1/${realm}/devices/${deviceId}/interfaces/com.example.poc.CpuTemp/temp`;
++    const path = `v1/${realm}/devices/${deviceId}/interfaces/com.example.poc.AmbientTemp/temp`;
+     const requestUrl = new URL(path, appEngineUrl);
+     const query: Record<string, string> = {
+       limit: limit.toString(),
+diff --git a/cpu-monitoring-example/src/api/astarteInterfaces.ts b/cpu-monitoring-example/src/api/astarteInterfaces.ts
+index 337facf..974466d 100644
+--- a/cpu-monitoring-example/src/api/astarteInterfaces.ts
++++ b/cpu-monitoring-example/src/api/astarteInterfaces.ts
+@@ -7,7 +7,7 @@ export const interfaces = (
+   return {
+     polling: [
+       {
+-        interfaceName: "com.example.poc.CpuTemp",
++        interfaceName: "com.example.poc.AmbientTemp",
+         fetchData: (client: AstarteAPIClient, deviceId: string, since: Date) =>
+           client.getCpuTemp({ deviceId: deviceId, since: since }),
+         onData: setCpuTempData,

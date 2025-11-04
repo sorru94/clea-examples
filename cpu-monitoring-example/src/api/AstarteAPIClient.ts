@@ -257,7 +257,7 @@ class AstarteAPIClient {
     limit = REQUEST_SAMPLE_LIMIT,
   }: DatastreamDataParameters): Promise<DataPoint[]> {
     const { appEngineUrl, realm, token } = this.config;
-    const path = `v1/${realm}/devices/${deviceId}/interfaces/com.example.poc.CpuTemp/temp`;
+    const path = `v1/${realm}/devices/${deviceId}/interfaces/com.example.poc.AmbientTemp/temp`;
     const requestUrl = new URL(path, appEngineUrl);
     const query: Record<string, string> = {
       limit: limit.toString(),
